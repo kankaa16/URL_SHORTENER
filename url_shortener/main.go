@@ -7,13 +7,13 @@ import (
 
 // home route
 func home_route(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, "URL SHORTENER SERVER IS RUNNING!")
+	fmt.Fprintln(w, "URL SHORTENER SERVER IS RUNNING!")
 }
 
 //health check route
 
 func health_check_route(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, "OK")
+	fmt.Fprintln(w, "OK")
 }
 
 func main() {
