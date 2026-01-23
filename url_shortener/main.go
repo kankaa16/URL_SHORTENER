@@ -5,15 +5,18 @@ import (
 	"net/http"
 )
 
+// w=output
+// r=input
+
 // home route
 func home_route(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "URL SHORTENER SERVER IS RUNNING!")
+	fmt.Fprintln(w, "URL SHORTENER SERVER IS RUNNING!", r.URL.Path)
 }
 
 //health check route
 
 func health_check_route(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "OK")
+	fmt.Fprintln(w, "OK", r.URL.Path)
 }
 
 func main() {
