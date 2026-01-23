@@ -13,7 +13,7 @@ func home_route(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "URL SHORTENER SERVER IS RUNNING!", r.URL.Path)
 }
 
-//health check route
+//health check  route
 
 func health_check_route(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "OK", r.URL.Path)
