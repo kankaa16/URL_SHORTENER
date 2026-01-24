@@ -7,6 +7,8 @@ import (
 	"os"
 )
 
+var baseURL = "https://url-shortener-1-zkvh.onrender.com"
+
 var database = make(map[string]string)
 var file_name = "urls.json"
 
@@ -50,7 +52,7 @@ func encode_base62(num int) string {
 	}
 	res := ""
 	for num > 0 {
-		res += string(chars[num%62])
+		res = string(chars[num%62]) + res
 		num /= 62
 	}
 	return res
@@ -70,8 +72,11 @@ func shorten(w http.ResponseWriter, r *http.Request) {
 
 	//example generates, id1, id2 etc which we use in our shortened url
 	database[short] = longURL
+
 	saveDB()
-	fmt.Fprintln(w, "Shortened URL: http://localhost:8080/"+short)
+
+	fmt.Fprintln(w, "Shortened URL: "+baseURL+"/"+short)
+
 }
 
 //func to redirect
@@ -94,6 +99,10 @@ func main() {
 	http.HandleFunc("/shorten", shorten)
 	http.HandleFunc("/", redirect)
 
-	fmt.Println("Server started at 'http://localhost:8080'")
-	http.ListenAndServe(":8080", nil)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	fmt.Println("Server running on : https://url-shortener-1-zkvh.onrender.com/")
+	http.ListenAndServe(":"+port, nil)
 }
